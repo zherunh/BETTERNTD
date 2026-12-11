@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="wap-font-scale" content="no">
+<meta name="theme-color" content="#F2F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="番茄书库">
+<title>番茄书库</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.ico">
+<script>
+/* 分辨率兜底：微信等内核偶尔无视 viewport，把页面按宽视口排版。
+   这里按屏幕短边把整页缩回去，最多缩一次，避免抖动。 */
+(function () {
+  var d = document.documentElement;
+  function fix() {
+    var sw = Math.min(screen.width || 0, screen.height || 0);
+    var cw = d.clientWidth || window.innerWidth || 0;
+    if (!sw || !cw) return;
+    if (cw <= sw * 1.25) return;
+    var m = document.querySelector('meta[name=viewport]');
+    if (m) m.setAttribute('content', 'width=device-width, initial-scale=1.0');
+    setTimeout(function () {
+      var cw2 = d.clientWidth || window.innerWidth || 0;
+      if (cw2 > sw * 1.25) {
+        d.style.zoom = (sw / cw2).toFixed(3);
+        d.style.width = '100%';
+        var extra = document.createElement('style');
+        extra.textContent = 'body{max-width:100%;overflow-x:hidden}';
+        document.head.appendChild(extra);
+      }
+    }, 220);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+})();
+</script>
+<link rel="stylesheet" href="/assets/m2.css">
+<script defer src="/assets/m2.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <button class="bar-btn" id="barLeft" aria-label="返回" hidden>←</button>
+  <div class="bar-title"><b id="barTitle">番茄书库</b><i id="barSub"></i></div>
+  <button class="bar-btn" id="barMenu" aria-label="全部功能">≡</button>
+</header>
+
+<main id="view">
+  <div class="page"><div class="card"><div class="tiny">正在打开…</div></div></div>
+</main>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+</body>
+</html>

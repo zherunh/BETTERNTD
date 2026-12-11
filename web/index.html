@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* 分辨率兜底：小屏（含微信内置浏览器）拿到电脑版时，改走手机版 */
+(function () {
+  var q = location.search || '';
+  if (/[?&]ui=/.test(q)) return;
+  var sw = Math.min(screen.width || 0, screen.height || 0);
+  var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
+  if (sw > 0 && sw <= 640 && touch) location.replace('/?ui=mobile' + (q ? '&' + q.slice(1) : ''));
+})();
+</script>
+<meta name="theme-color" content="#14231C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="番茄书库">
+<meta name="format-detection" content="telephone=no">
+<title>番茄书库 · Tomato Desk</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/mobile.css">
+<script defer src="/assets/icons.js"></script>
+<script defer src="/assets/app.js"></script>
+<!-- design-intent: type-led, paper-ground; the type and the books are the imagery -->
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot-mark">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 13.2c-8.2 0-13.6 6-13.6 13.2 0 7.8 6.2 13 13.6 13s13.6-5.2 13.6-13C37.6 19.2 32.2 13.2 24 13.2Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M24 13.2c-2.2-3.4-5.8-4.7-9-4.3 1.1 3.3 3.8 5.4 7.1 6M24 13.2c2.2-3.4 5.8-4.7 9-4.3-1.1 3.3-3.8 5.4-7.1 6M24 13.2V7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <span class="boot-word">番茄书库</span>
+  <span class="boot-line"><i></i></span>
+  <span class="boot-hint">正在打开书桌</span>
+</div>
+
+<div class="shell" id="shell">
+
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 13.2c-8.2 0-13.6 6-13.6 13.2 0 7.8 6.2 13 13.6 13s13.6-5.2 13.6-13C37.6 19.2 32.2 13.2 24 13.2Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M24 13.2c-2.2-3.4-5.8-4.7-9-4.3 1.1 3.3 3.8 5.4 7.1 6M24 13.2c2.2-3.4 5.8-4.7 9-4.3-1.1 3.3-3.8 5.4-7.1 6M24 13.2V7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><b>番茄书库</b><i>TOMATO DESK</i></span>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <div class="nav-group">书桌</div>
+      <button class="nav-item" data-view="search" title="找书">
+        <span class="nav-ico" data-icon="search"></span><span class="nav-label">找书</span><kbd>/</kbd>
+      </button>
+      <button class="nav-item" data-view="tasks" title="任务">
+        <span class="nav-ico" data-icon="tasks"></span><span class="nav-label">任务</span><span class="nav-badge" id="taskBadge" hidden>0</span>
+      </button>
+      <button class="nav-item" data-view="library" title="书库">
+        <span class="nav-ico" data-icon="books"></span><span class="nav-label">书库</span>
+      </button>
+      <button class="nav-item" data-view="phone" title="手机">
+        <span class="nav-ico" data-icon="mobile"></span><span class="nav-label">手机</span>
+      </button>
+      <button class="nav-item" data-view="updates" title="更新">
+        <span class="nav-ico" data-icon="updates"></span><span class="nav-label">更新</span><span class="nav-dot" id="updateDot" hidden></span>
+      </button>
+      <div class="nav-group">记录</div>
+      <button class="nav-item" data-view="history" title="历史">
+        <span class="nav-ico" data-icon="history"></span><span class="nav-label">历史</span>
+      </button>
+      <button class="nav-item" data-view="settings" title="设置">
+        <span class="nav-ico" data-icon="settings"></span><span class="nav-label">设置</span>
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="conn" id="connCard">
+        <span class="conn-dot" id="connDot"></span>
+        <span class="conn-copy"><b id="connTitle">下载服务</b><i id="connSub">连接中…</i></span>
+      </div>
+      <div class="rail-row">
+        <span class="rail-ver" id="engineVer">v—</span>
+        <button class="rail-link" id="btnTrayInfo" title="关于本地服务">本地 · 托盘</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span id="crumbMain">找书</span><i class="crumb-sep" id="crumbSep" hidden>/</i><span class="crumb-sub" id="crumbSub"></span></div>
+      <div class="topbar-actions">
+        <button class="service" id="serviceChip" title="本地服务状态">
+          <span class="signal" id="signalDot"></span><span id="serviceText">本地服务</span>
+        </button>
+        <button class="btn ghost sm" id="btnOpenRoot">
+          <span class="btn-ico" data-icon="folder"></span><span>下载目录</span>
+        </button>
+      </div>
+    </header>
+    <div class="view" id="view">
+      <div class="load-page"><span class="skel-line w40"></span><span class="skel-line w70"></span><span class="skel-line w55"></span></div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<div id="gateRoot"></div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+番茄书库 · Tomato Desk
+许可与第三方声明 / License & Third-Party Notices
+版本 v1.1.0
+================================================================
+
+本文件随程序一同分发，请与 LICENSE 一并保留。安装或使用本程序，即表示
+你已阅读并接受下列条款。
+
+
+一、本项目基于 Tomato-Novel-Downloader
+----------------------------------------------------------------
+
+番茄书库（Tomato Desk）是一个**独立的外壳程序**，它的下载能力全部来自下面
+这个上游开源项目，本项目是在其之上做的桌面与网页界面封装：
+
+    项目名称：Tomato-Novel-Downloader（番茄小说下载器不精简版）
+    作者    ：zhongbai2333 及该项目贡献者
+    仓库    ：https://github.com/zhongbai2333/Tomato-Novel-Downloader
+    本项目使用：官方 Release v2.4.15（Windows x64 可执行文件）
+    分发形式：原样放在 work/ 目录，未修改、未重新编译、未内嵌修改版
+
+明确声明：本项目的界面、托盘、内网访问、手机端页面等代码为独立实现，
+**不包含也未修改上游源码**；上游程序的全部著作权归其作者所有。上游以
+MIT 协议发布，本项目同样以 MIT 协议发布，两者协议文本一致。
+
+上游源码可从上表仓库获取；若你需要对应版本的源码或以源码方式构建，
+请直接访问该仓库。
+
+
+二、本项目自身的许可
+----------------------------------------------------------------
+
+    Tomato Desk（番茄书库）
+    Copyright (c) 2026 Tomato Desk contributors
+    MIT License
+
+MIT 协议全文见同目录的 LICENSE 文件。简单说：你可以自由使用、修改、再
+分发本项目代码，但必须保留版权声明与许可声明，且作者不提供任何担保。
+
+
+三、第三方组件
+----------------------------------------------------------------
+
+本项目使用 Rust 生态的开源库，均以 MIT 或 Apache-2.0 协议发布，完整版本
+与校验和见 desktop/Cargo.lock：
+
+    tray-icon      托盘图标          MIT / Apache-2.0
+    ureq           HTTP 客户端       MIT / Apache-2.0
+    serde          序列化            MIT / Apache-2.0
+    serde_json     JSON              MIT / Apache-2.0
+    qrcode         二维码生成        MIT / Apache-2.0
+    png            PNG 编码          MIT / Apache-2.0
+    rfd            文件选择对话框    MIT
+    windows-sys    Windows API 绑定  MIT / Apache-2.0
+    winresource    资源与图标写入    MIT
+
+上游 Tomato-Novel-Downloader 自身还依赖若干 Rust 库，其许可随该项目的
+Release 一并适用，详见其仓库。
+
+
+四、使用条款与内容版权
+----------------------------------------------------------------
+
+1. 本程序只是一个下载工具的图形界面，不提供、不存储、不分发任何小说内容。
+2. 下载到的作品版权归原作者与发布平台所有。请只下载你有权访问、并允许
+   保存的内容，仅用于个人离线阅读。
+3. 请遵守目标网站的服务条款与当地法律，不要将下载内容用于转载、传播、
+   售卖或其他商业用途，也不要用于任何违法用途。
+4. 请勿滥用的接口与并发限制；高频请求可能影响他人使用，也可能导致接口
+   失效。
+5. 本项目与番茄小说及其运营方没有任何关联，也未获得其授权或认可。
+
+
+五、免责声明
+----------------------------------------------------------------
+
+本程序按“现状”提供，不附带任何明示或暗示的担保，包括但不限于适销性、
+特定用途适用性与不侵权担保。使用本程序所产生的任何风险由使用者自行承担。
+对于因使用或无法使用本程序而造成的任何直接或间接损失（包括数据丢失、
+下载失败、账号或网络受限等），作者与贡献者不承担任何责任。
+
+程序通过第三方接口获取数据，接口可用性不由本项目控制；接口变更或失效
+可能导致部分功能不可用。
+
+
+六、反馈
+----------------------------------------------------------------
+
+问题与建议请提交到本项目的 GitHub Issues。涉及上游下载逻辑的问题，请
+优先到 Tomato-Novel-Downloader 仓库反馈。
+
+
+================================================================
+English Summary
+================================================================
+
+Tomato Desk is an independent Windows shell (tray launcher + local web UI)
+for the open-source project "Tomato-Novel-Downloader" by zhongbai2333
+(https://github.com/zhongbai2333/Tomato-Novel-Downloader), which is licensed
+under the MIT License. This project is BASED ON that project: it ships the
+official v2.4.15 release binary unmodified under work/ and provides its own
+UI, tray integration, LAN access and mobile pages. No upstream source code is
+included or modified.
+
+Tomato Desk itself is released under the MIT License (see LICENSE).
+Copyright (c) 2026 Tomato Desk contributors.
+
+Third-party Rust crates are used under their respective MIT / Apache-2.0
+licenses; see desktop/Cargo.lock for the exact set.
+
+This software is provided "AS IS", without warranty of any kind. Downloaded
+content remains the property of its respective rights holders; use this tool
+only for content you are allowed to access and save, for personal offline
+reading, and in compliance with the terms of service of the source website.
+This project is not affiliated with or endorsed by Fanqie Novel.
